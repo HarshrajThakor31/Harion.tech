@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
+/* Base legacy vars (kept for compatibility) */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Color Tokens (Light) */
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F1F5F9;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-text: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748B;
+  --color-primary: #4F46E5;
+  --color-primary-accent: #7C3AED;
+  --color-accent-hot: #EC4899;
+  --color-success: #10B981;
+  --color-warning: #F59E0B;
+  --color-error: #EF4444;
+  --color-info: #0EA5E9;
+
+  /* Gradients */
+  --grad-primary: linear-gradient(90deg,#4F46E5,#7C3AED,#EC4899);
+  --grad-surface: linear-gradient(145deg,rgba(79,70,229,0.08),rgba(124,58,237,0.08));
+  --grad-accent: radial-gradient(circle at 30% 20%,rgba(124,58,237,0.35),transparent 60%),radial-gradient(circle at 80% 70%,rgba(236,72,153,0.25),transparent 65%);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 999px;
+
+  /* Spacing (4px scale) */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-7: 28px; --space-8: 32px; --space-9: 36px; --space-10: 40px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px -1px rgba(0,0,0,0.08),0 1px 3px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 12px -2px rgba(0,0,0,0.08),0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 24px -4px rgba(0,0,0,0.15),0 4px 8px rgba(0,0,0,0.08);
+  --shadow-focus: 0 0 0 3px rgba(99,102,241,0.45);
+
+  /* Typography Scale */
+  --font-size-display: clamp(2.75rem,2.4rem + 1.5vw,3.5rem);
+  --font-size-h1: clamp(2.25rem,2rem + 1vw,3rem);
+  --font-size-h2: clamp(1.875rem,1.65rem + 0.8vw,2.25rem);
+  --font-size-h3: clamp(1.5rem,1.3rem + 0.6vw,1.875rem);
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.4,0,0.2,1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 240ms;
+
+  /* Z Indices */
+  --z-base: 0;
+  --z-header: 50;
+  --z-overlay: 100;
+  --z-modal: 200;
+  --z-popover: 300;
+  --z-toast: 400;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --color-bg: #0B0F19;
+    --color-bg-alt: #111827;
+    --color-surface: #1E2532;
+    --color-surface-alt: #273142;
+    --color-border: #2F3A4A;
+    --color-border-strong: #3B485A;
+    --color-text: #F1F5F9;
+    --color-text-secondary: #94A3B8;
+    --color-text-muted: #64748B;
+    --color-primary: #6366F1;
+    --color-primary-accent: #8B5CF6;
+    --color-accent-hot: #F472B6;
+    --grad-surface: linear-gradient(145deg,rgba(99,102,241,0.08),rgba(139,92,246,0.08));
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans, Arial, Helvetica, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.bg-noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  z-index: -1;
+}
+
+/* Utility classes leveraging tokens */
+.surface {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.surface-alt {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+}
+
+.grad-primary { background: var(--grad-primary); }
+.text-gradient {
+  background: var(--grad-primary);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.focus-ring:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; box-shadow: var(--shadow-focus); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }
